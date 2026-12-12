@@ -1,0 +1,9 @@
+# NAME TOP CLK_NS PARAMS (comma-separated NAME=VALUE, or - for the defaults)
+bfs_a10        graph_top  2.5  KERNEL=0,AW=10,DW=32
+bfs_a14        graph_top  2.5  KERNEL=0,AW=14,DW=32
+dijkstra_a10   graph_top  2.5  KERNEL=1,AW=10,DW=32
+dijkstra_a14   graph_top  2.5  KERNEL=1,AW=14,DW=32
+sort_a10       sdp_top    2.5  KERNEL=0,AW=10,DW=32
+sort_a14       sdp_top    2.5  KERNEL=0,AW=14,DW=32
+hist_b8        sdp_top    2.5  KERNEL=1,AW=8,DW=32
+hist_b12       sdp_top    2.5  KERNEL=1,AW=12,DW=32

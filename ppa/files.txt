@@ -1,0 +1,8 @@
+rtl/bfs.v
+rtl/dijkstra.v
+rtl/graph_top.v
+rtl/merge_sort.v
+rtl/histogram.v
+rtl/sdp_top.v
+rtl/sync_ram.v
+rtl/ram_sdp.v
