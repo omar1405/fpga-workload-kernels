@@ -74,19 +74,23 @@ The graph kernels use one memory port with a read latency of one clock, and each
 <!-- PPA-TABLE:BEGIN -->
 | Config | Parameters | LUT | FF | BRAM | DSP | Fmax (MHz) | Dynamic power (mW) |
 |---|---|--:|--:|--:|--:|--:|--:|
-| `bfs_a10` | KERNEL=0, AW=10, DW=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `bfs_a14` | KERNEL=0, AW=14, DW=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `dijkstra_a10` | KERNEL=1, AW=10, DW=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `dijkstra_a14` | KERNEL=1, AW=14, DW=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `sort_a10` | KERNEL=0, AW=10, DW=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `sort_a14` | KERNEL=0, AW=14, DW=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `hist_b8` | KERNEL=1, AW=8, DW=32 | n/a | n/a | n/a | n/a | n/a | n/a |
-| `hist_b12` | KERNEL=1, AW=12, DW=32 | n/a | n/a | n/a | n/a | n/a | n/a |
+| `bfs_a10` | KERNEL=0, AW=10, DW=32 | 356 | 185 | 1 | 0 | 442 | 18 |
+| `bfs_a14` | KERNEL=0, AW=14, DW=32 | 455 | 217 | 14.5 | 0 | 247 | 38 |
+| `dijkstra_a10` | KERNEL=1, AW=10, DW=32 | 539 | 378 | 1 | 0 | 402 | 27 |
+| `dijkstra_a14` | KERNEL=1, AW=14, DW=32 | 752 | 422 | 14.5 | 0 | 232 | 58 |
+| `sort_a10` | KERNEL=0, AW=10, DW=32 | 316 | 305 | 1 | 0 | 478 | 14 |
+| `sort_a14` | KERNEL=0, AW=14, DW=32 | 432 | 345 | 14.5 | 0 | 326 | 38 |
+| `hist_b8` | KERNEL=1, AW=8, DW=32 | 140 | 130 | 0.5 | 0 | 450 | 11 |
+| `hist_b12` | KERNEL=1, AW=12, DW=32 | 156 | 142 | 0 (+1 URAM) | 0 | 401 | 20 |
 
-- **Vivado**: Vivado, part `xczu7ev-ffvc1156-2-e` (ZCU104), out-of-context, placed and routed. Fmax is the lowest of three limits: the worst logic path, 1 / (clock period − WNS); the minimum clock period of the cells used, from the pulse-width checks of the timing report (637 MHz for a RAMB36, 600 MHz for an UltraRAM); and the 775 MHz limit of the clock buffer (DS925, speed grade -2), which an out-of-context run does not contain. BRAM counts RAMB36 tiles (a RAMB18 is 0.5); UltraRAM blocks are listed beside it.
+- **Vivado**: Vivado 2025.2, part `xczu7ev-ffvc1156-2-e` (ZCU104), out-of-context, placed and routed. Fmax is the lowest of three limits: the worst logic path, 1 / (clock period − WNS); the minimum clock period of the cells used, from the pulse-width checks of the timing report (637 MHz for a RAMB36, 600 MHz for an UltraRAM); and the 775 MHz limit of the clock buffer (DS925, speed grade -2), which an out-of-context run does not contain. BRAM counts RAMB36 tiles (a RAMB18 is 0.5); UltraRAM blocks are listed beside it.
 - **Dynamic power** is Vivado's vectorless estimate at the constrained clock, so compare it between configurations, not against measurements.
 - n/a means the run is missing or failed. Raw tool reports are not committed; the parsed CSV files are in [`ppa/results/`](ppa/results/).
 <!-- PPA-TABLE:END -->
+
+![LUTs, flip-flops and Fmax per configuration](docs/img/ppa.png)
+
+All runs used a 2.5 ns constraint (400 MHz). The kernels with a 1,024-word memory and both histograms meet it. With a 16,384-word memory, BFS, Dijkstra and merge sort close at 247, 232 and 326 MHz.
 
 ## Verification
 
