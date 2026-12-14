@@ -27,7 +27,9 @@ module sync_ram #(
     output wire [DW-1:0] rdata
 );
 
-    reg [DW-1:0] mem [0:(1 << AW) - 1];
+    // Without the attribute Vivado chains up to eight block RAMs through their
+    // cascade pins, and the read data passes all of them in one clock.
+    (* cascade_height = 1 *) reg [DW-1:0] mem [0:(1 << AW) - 1];
 
     generate
         if (INIT_FILE != "") begin : g_init

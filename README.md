@@ -75,9 +75,9 @@ The graph kernels use one memory port with a read latency of one clock, and each
 | Config | Parameters | LUT | FF | BRAM | DSP | Fmax (MHz) | Dynamic power (mW) |
 |---|---|--:|--:|--:|--:|--:|--:|
 | `bfs_a10` | KERNEL=0, AW=10, DW=32 | 356 | 185 | 1 | 0 | 442 | 18 |
-| `bfs_a14` | KERNEL=0, AW=14, DW=32 | 455 | 217 | 14.5 | 0 | 247 | 38 |
+| `bfs_a14` | KERNEL=0, AW=14, DW=32 | 422 | 217 | 16 | 0 | 402 | 75 |
 | `dijkstra_a10` | KERNEL=1, AW=10, DW=32 | 539 | 378 | 1 | 0 | 402 | 27 |
-| `dijkstra_a14` | KERNEL=1, AW=14, DW=32 | 752 | 422 | 14.5 | 0 | 232 | 58 |
+| `dijkstra_a14` | KERNEL=1, AW=14, DW=32 | 709 | 422 | 16 | 0 | 362 | 94 |
 | `sort_a10` | KERNEL=0, AW=10, DW=32 | 316 | 305 | 1 | 0 | 478 | 14 |
 | `sort_a14` | KERNEL=0, AW=14, DW=32 | 432 | 345 | 14.5 | 0 | 326 | 38 |
 | `hist_b8` | KERNEL=1, AW=8, DW=32 | 140 | 130 | 0.5 | 0 | 450 | 11 |
@@ -90,7 +90,7 @@ The graph kernels use one memory port with a read latency of one clock, and each
 
 ![LUTs, flip-flops and Fmax per configuration](docs/img/ppa.png)
 
-All runs used a 2.5 ns constraint (400 MHz). The kernels with a 1,024-word memory and both histograms meet it. With a 16,384-word memory, BFS, Dijkstra and merge sort close at 247, 232 and 326 MHz.
+The goal is 250 MHz or more, and all eight configurations reach it. Vivado gets a tighter 2.5 ns constraint, so that the reported Fmax is the limit of the design and not of the constraint. A 16,384-word memory spans 16 block RAMs, which Vivado chains through their cascade pins by default. [`sync_ram.v`](rtl/sync_ram.v) turns that off, which takes breadth-first search from 247 to 402 MHz and Dijkstra from 232 to 362 MHz. The cost is 1.5 more block RAMs and a higher power estimate.
 
 ## Verification
 
